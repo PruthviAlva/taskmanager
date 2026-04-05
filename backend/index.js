@@ -10,7 +10,12 @@ const taskRoutes = require("./routes/task.routes");
 const app = express();
 
 // ── Middleware ──────────────────────────────────────────────────────
-app.use(cors({ origin: "http://localhost:3000" }));
+app.use(cors({
+  origin: [
+    "http://localhost:3000",
+    "https://taskmanager-kohl-mu.vercel.app"  
+  ]
+}));
 // Note: We do NOT use express.json() globally for routes that accept
 // multipart/form-data — multer handles parsing those requests.
 // For non-file routes (PUT, PATCH, DELETE) we still want JSON support:

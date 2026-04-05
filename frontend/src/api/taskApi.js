@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "https://taskmanager-gloa.onrender.com/api/tasks";
+const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000/api/tasks";
 
 // Fetch all tasks
 export const fetchTasks = () => axios.get(BASE_URL);
